@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ t('about.h1', lang) }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>{{ t('about.h1', lang) }}</h1>
+  <p class="lede">{{ t('about.lede', lang) }}</p>
+</section>
+
+<article class="prose">
+  <h2>{{ t('about.q1', lang) }}</h2>
+  <p>{{ t('about.q1_p1', lang) }}</p>
+  <ul>
+    <li>{{ t('about.q1_li1', lang) }}</li>
+    <li>{{ t('about.q1_li2', lang) }}</li>
+    <li>{{ t('about.q1_li3', lang) }}</li>
+  </ul>
+  <p>{{ t('about.q1_p2', lang) }}</p>
+
+  <h2>{{ t('about.q2', lang) }}</h2>
+  <ul>
+    <li>{{ t('about.q2_li1', lang) }}</li>
+    <li>{{ t('about.q2_li2', lang) }}</li>
+    <li>{{ t('about.q2_li3', lang) }}</li>
+    <li>{{ t('about.q2_li4', lang) }}</li>
+  </ul>
+
+  <h2>{{ t('about.q3', lang) }}</h2>
+  <ul>
+    <li>{{ t('about.q3_li1', lang) }}</li>
+    <li>{{ t('about.q3_li2', lang) }}</li>
+    <li>{{ t('about.q3_li3', lang) }}</li>
+    <li>{{ t('about.q3_li4', lang) }}</li>
+    <li>{{ t('about.q3_li5', lang) }}</li>
+  </ul>
+
+  <h2>{{ t('about.q4', lang) }}</h2>
+  <ul>
+    <li>{{ t('about.q4', lang) }}: Python 3.10+ / Flask 3</li>
+    <li>Frontend: native HTML / CSS / JavaScript (no framework)</li>
+    <li>Tests: pytest</li>
+    <li>Bootstrap: <code>pip install -r requirements.txt</code> + <code>python run.py</code></li>
+  </ul>
+
+  <h2>{{ t('about.q5', lang) }}</h2>
+  <p>{{ t('about.q5_body', lang) }}</p>
+
+  <h2>{{ t('about.q6', lang) }}</h2>
+  <p>{{ t('about.q6_body', lang) }}</p>
+</article>
+{% endblock %}

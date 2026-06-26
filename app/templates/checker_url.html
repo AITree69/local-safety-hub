@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ t('url.h1', lang) }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>{{ t('url.h1', lang) }}</h1>
+  <p class="lede">{{ t('url.lede', lang) }}</p>
+</section>
+
+<form id="url-form" class="checker-form" autocomplete="off">
+  <label for="url-input">{{ t('url.label', lang) }}</label>
+  <div class="input-row">
+    <input id="url-input" name="url" type="text"
+           placeholder="{{ t('url.placeholder', lang) }}" required>
+    <button type="submit" class="btn primary">{{ t('url.submit', lang) }}</button>
+  </div>
+  <p class="form-hint">{{ t('url.hint', lang) }}</p>
+</form>
+
+<section id="url-result" class="result-panel" hidden>
+  <div class="result-summary">
+    <div class="verdict-badge" id="url-verdict">—</div>
+    <div class="result-score">
+      <span class="score-num" id="url-score">—</span>
+      <span class="score-label">/ 100</span>
+    </div>
+  </div>
+  <dl class="result-meta">
+    <dt>{{ t('url.scheme', lang) }}</dt><dd id="url-scheme">—</dd>
+    <dt>{{ t('url.host', lang) }}</dt><dd id="url-host">—</dd>
+  </dl>
+  <h3>{{ t('url.findings', lang) }}</h3>
+  <ul id="url-findings" class="findings"></ul>
+</section>
+
+<section class="example-block">
+  <h3>{{ t('url.samples', lang) }}</h3>
+  <div class="example-chips">
+    <button class="chip" data-fill="https://www.google.com/search?q=python">{{ t('url.chip.normal', lang) }}</button>
+    <button class="chip" data-fill="http://paypal-secure-login-verify.tk/account/reset?redirect=http://evil.cn">{{ t('url.chip.phish', lang) }}</button>
+    <button class="chip" data-fill="https://www.paypa1.com/login">{{ t('url.chip.typo', lang) }}</button>
+    <button class="chip" data-fill="https://bit.ly/3xPhish">{{ t('url.chip.short', lang) }}</button>
+    <button class="chip" data-fill="https://192.168.1.1/admin?next=http://evil.com">{{ t('url.chip.ip', lang) }}</button>
+    <button class="chip" data-fill="https://www.раураl.com/login">{{ t('url.chip.homoglyph', lang) }}</button>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.SAFETY_HUB_LANG = {{ lang | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/checker_url.js') }}"></script>
+{% endblock %}

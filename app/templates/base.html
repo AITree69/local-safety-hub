@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t('brand.title', lang) }}{% endblock %} · {{ t('brand.title', lang) }}</title>
+  <meta name="description" content="{{ t('home.lede', lang) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="brand-mark">🛡️</span>
+      <span class="brand-text">
+        <strong>{{ t('brand.title', lang) }}</strong>
+        <small>{{ t('brand.tagline', lang) }}</small>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a href="{{ url_for('index') }}">{{ t('nav.home', lang) }}</a>
+      <a href="{{ url_for('internet_page') }}">{{ t('nav.internet', lang) }}</a>
+      <a href="{{ url_for('ai_page') }}">{{ t('nav.ai', lang) }}</a>
+      <span class="nav-sep"></span>
+      <a href="{{ url_for('check_url_page') }}">{{ t('nav.check_url', lang) }}</a>
+      <a href="{{ url_for('check_password_page') }}">{{ t('nav.check_pw', lang) }}</a>
+      <a href="{{ url_for('check_prompt_page') }}">{{ t('nav.check_prompt', lang) }}</a>
+      <a href="{{ url_for('check_email_page') }}">{{ t('nav.check_email', lang) }}</a>
+      <span class="nav-sep"></span>
+      <a href="{{ url_for('about_page') }}">{{ t('nav.about', lang) }}</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="{{ t('lang.switch_to', lang) }}">
+      {% for code in supported_langs %}
+        <a class="lang-chip {% if code == lang %}active{% endif %}"
+           href="{{ url_for('set_lang', lang=code) }}"
+           title="{{ t('lang.' ~ code, lang) }}"
+           data-lang="{{ code }}">{{ t('lang.' ~ code, lang) }}</a>
+      {% endfor %}
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="footer-row">
+      <span>{{ t('footer.tagline', lang) }}</span>
+      <span class="footer-meta">{{ t('footer.tech', lang) }}</span>
+    </div>
+  </footer>
+
+  <script>
+    // Expose language + label maps to the front-end.
+    window.SAFETY_HUB_LANG = {{ lang | tojson }};
+    window.SAFETY_HUB_I18N = {
+      verdict:    {{ i18n.VERDICTS | tojson }},
+      severity:   {{ i18n.SEVERITIES | tojson }},
+      pw_level:   {{ i18n.PASSWORD_LEVELS | tojson }},
+      pi_cat:     {{ i18n.PI_CATEGORIES | tojson }},
+      ui: {
+        pw_length:     {{ t('pw.length', lang) | tojson }},
+        pw_pool:       {{ t('pw.pool', lang) | tojson }},
+        pw_entropy:    {{ t('pw.entropy', lang) | tojson }},
+        pw_entropy_raw:{{ t('pw.entropy_raw', lang) | tojson }},
+        pw_level_lbl:  {{ t('pw.level', lang) | tojson }},
+        pi_length:     {{ t('pi.length', lang) | tojson }},
+        no_findings:   {{ t('url.no_findings', lang) | tojson }},
+      }
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

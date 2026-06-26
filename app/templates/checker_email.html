@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ t('em.h1', lang) }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>{{ t('em.h1', lang) }}</h1>
+  <p class="lede">{{ t('em.lede', lang) }}</p>
+</section>
+
+<form id="em-form" class="checker-form" autocomplete="off">
+  <label for="em-input">{{ t('em.label', lang) }}</label>
+  <textarea id="em-input" name="raw" rows="10"
+            placeholder="{{ t('em.placeholder', lang) }}"></textarea>
+  <div class="input-row">
+    <button type="submit" class="btn primary">{{ t('em.submit', lang) }}</button>
+    <button type="button" id="em-clear" class="btn ghost">{{ t('em.clear', lang) }}</button>
+  </div>
+</form>
+
+<section id="em-result" class="result-panel" hidden>
+  <div class="result-summary">
+    <div class="verdict-badge" id="em-verdict">—</div>
+    <div class="result-score">
+      <span class="score-num" id="em-score">—</span>
+      <span class="score-label">/ 100</span>
+    </div>
+  </div>
+  <h3>{{ t('em.parsed', lang) }}</h3>
+  <dl class="result-meta">
+    <dt>{{ t('em.from_display', lang) }}</dt><dd id="em-from-display">—</dd>
+    <dt>{{ t('em.from_addr', lang) }}</dt><dd id="em-from-addr">—</dd>
+    <dt>{{ t('em.from_domain', lang) }}</dt><dd id="em-from-domain">—</dd>
+    <dt>{{ t('em.replyto', lang) }}</dt><dd id="em-replyto">—</dd>
+    <dt>{{ t('em.returnpath', lang) }}</dt><dd id="em-returnpath">—</dd>
+    <dt>{{ t('em.subject', lang) }}</dt><dd id="em-subject">—</dd>
+    <dt>{{ t('em.spf', lang) }}</dt><dd id="em-spf">—</dd>
+    <dt>{{ t('em.dkim', lang) }}</dt><dd id="em-dkim">—</dd>
+    <dt>{{ t('em.dmarc', lang) }}</dt><dd id="em-dmarc">—</dd>
+    <dt>{{ t('em.hops', lang) }}</dt><dd id="em-hops">—</dd>
+  </dl>
+  <h3>{{ t('em.findings', lang) }}</h3>
+  <ul id="em-findings" class="findings"></ul>
+</section>
+
+<section class="example-block">
+  <h3>{{ t('em.samples', lang) }}</h3>
+  <div class="example-chips">
+    <button class="chip" data-fill='Delivered-To: alice@example.com
+Received: from mx.example.com by mail.example.com with ESMTPS id A1B2C3
+        for <alice@example.com>; Mon, 26 Jun 2026 10:00:00 +0800
+Authentication-Results: mx.example.com;
+        spf=pass smtp.mailfrom=alice@gmail.com;
+        dkim=pass header.d=gmail.com;
+        dmarc=pass header.from=gmail.com
+From: "Alice Wong" <alice@gmail.com>
+To: Bob <bob@example.com>
+Subject: lunch tomorrow?
+Return-Path: <alice@gmail.com>'>干净邮件 / Clean</button>
+    <button class="chip" data-fill='Delivered-To: alice@example.com
+Received: from unknown (HELO mail.phishing.tk) (203.0.113.5)
+        by mx.example.com; Mon, 26 Jun 2026 10:00:00 +0800
+Authentication-Results: mx.example.com;
+        spf=fail smtp.mailfrom=service@paypa1.com;
+        dkim=none;
+        dmarc=fail
+From: "PayPal Security" <service@paypa1.com>
+To: alice@example.com
+Reply-To: support@phishing.tk
+Subject: URGENT: verify your account
+Return-Path: <bounce@phishing.tk>'>典型钓鱼 / Phishy</button>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.SAFETY_HUB_LANG = {{ lang | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/checker_email.js') }}"></script>
+{% endblock %}

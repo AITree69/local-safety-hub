@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.vscode/
+*.log
+*.tmp
+*.bak
+.DS_Store
+
+# Distribution archives (built per release, not part of source)
+safety-hub-v*.zip

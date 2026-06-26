@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.home', lang) }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ t('home.h1', lang) | safe }}</h1>
+  <p class="lede">{{ t('home.lede', lang) }}</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="{{ url_for('internet_page') }}">{{ t('home.cta_internet', lang) }}</a>
+    <a class="btn primary alt" href="{{ url_for('ai_page') }}">{{ t('home.cta_ai', lang) }}</a>
+  </div>
+</section>
+
+<section class="card-grid">
+  <a class="card" href="{{ url_for('check_url_page') }}">
+    <div class="card-icon">🔗</div>
+    <h3>{{ t('home.card_url_title', lang) }}</h3>
+    <p>{{ t('home.card_url_body', lang) }}</p>
+  </a>
+  <a class="card" href="{{ url_for('check_password_page') }}">
+    <div class="card-icon">🔑</div>
+    <h3>{{ t('home.card_pw_title', lang) }}</h3>
+    <p>{{ t('home.card_pw_body', lang) }}</p>
+  </a>
+  <a class="card" href="{{ url_for('check_prompt_page') }}">
+    <div class="card-icon">🤖</div>
+    <h3>{{ t('home.card_pi_title', lang) }}</h3>
+    <p>{{ t('home.card_pi_body', lang) }}</p>
+  </a>
+  <a class="card" href="{{ url_for('check_email_page') }}">
+    <div class="card-icon">📧</div>
+    <h3>{{ t('home.card_em_title', lang) }}</h3>
+    <p>{{ t('home.card_em_body', lang) }}</p>
+  </a>
+</section>
+
+<section class="info-band">
+  <h2>{{ t('home.why_title', lang) }}</h2>
+  <div class="info-grid">
+    <div>
+      <h4>{{ t('home.why_p_title', lang) }}</h4>
+      <p>{{ t('home.why_p_body', lang) }}</p>
+    </div>
+    <div>
+      <h4>{{ t('home.why_o_title', lang) }}</h4>
+      <p>{{ t('home.why_o_body', lang) }}</p>
+    </div>
+    <div>
+      <h4>{{ t('home.why_e_title', lang) }}</h4>
+      <p>{{ t('home.why_e_body', lang) }}</p>
+    </div>
+    <div>
+      <h4>{{ t('home.why_a_title', lang) }}</h4>
+      <p>{{ t('home.why_a_body', lang) }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><div class="stat-num">{{ internet_count }}</div><div class="stat-label">{{ t('home.stat_risks_internet', lang) }}</div></div>
+  <div class="stat"><div class="stat-num">{{ ai_count }}</div><div class="stat-label">{{ t('home.stat_risks_ai', lang) }}</div></div>
+  <div class="stat"><div class="stat-num">4</div><div class="stat-label">{{ t('home.stat_checkers', lang) }}</div></div>
+  <div class="stat"><div class="stat-num">0</div><div class="stat-label">{{ t('home.stat_remote_deps', lang) }}</div></div>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ t('nav.ai', lang) }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>{{ t('nav.ai', lang) }} <small class="owasp">{{ t('risks.ai_owasp_label', lang) }}</small></h1>
+  <p class="lede">{{ t('risks.page_lede_ai', lang) }}</p>
+</section>
+
+<div class="risk-list">
+  {% for r in risks %}
+  {% set title = r['title_' ~ lang] %}
+  {% set summary = r['summary_' ~ lang] %}
+  {% set details = r['details_' ~ lang] %}
+  {% set other_lang = 'en' if lang == 'zh' else 'zh' %}
+  {% set other_details = r['details_' ~ other_lang] %}
+  {% set example = r['example_' ~ lang] %}
+  {% set other_example = r['example_' ~ other_lang] %}
+  <article class="risk severity-{{ r.severity }}" id="{{ r.id }}">
+    <header class="risk-head">
+      <span class="sev sev-{{ r.severity }}">{{ r.severity }}</span>
+      <h2>{{ loop.index }}. {{ title }}</h2>
+      <small class="en">{{ r['title_' ~ other_lang] }}</small>
+    </header>
+    <p class="risk-summary">{{ summary }}</p>
+    <details class="risk-details">
+      <summary>{{ t('risks.expand', lang) }}</summary>
+      <div class="risk-cols">
+        <div>
+          <h4>{{ t('risks.details_' ~ lang, lang) }}</h4>
+          <ul>{% for d in details %}<li>{{ d }}</li>{% endfor %}</ul>
+        </div>
+        <div>
+          <h4>{{ t('risks.details_' ~ other_lang, lang) }}</h4>
+          <ul>{% for d in other_details %}<li>{{ d }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+      <div class="risk-meta">
+        <span class="badge">{{ t('risks.reference', lang) }}: {{ r.mitre }}</span>
+      </div>
+      <div class="risk-example">
+        <strong>{{ t('risks.example', lang) }}:</strong>
+        <p>{{ example }}</p>
+        <p class="en">{{ other_example }}</p>
+      </div>
+    </details>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}
